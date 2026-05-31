@@ -39,6 +39,7 @@ func buttonPressed():
 	match self.name: #and match the name of the current node to the following names
 		"New Game": #if this is the new game button
 			if arrow.position.y == new_game.position.y: #and the arrow is in the right spot
+				Global.night = 1
 				await tween_paper() #wait for the tween_paper function to finish
 				start_game() #and then start the game
 			else: #otherwise pass
@@ -46,11 +47,17 @@ func buttonPressed():
 		"Continue": #if this is the continue button
 			if arrow.position.y == new_game.position.y: #and the arrow is pointing to it
 				print("Continue Selected!") #print placeholder message
+				start_game()
 			else:
 				pass
 		"6th Night":
 			if arrow.position.y == new_game.position.y:
+				Global.night = 6
 				print("6th Night Selected")
+				start_game()
+		"Custom Night":
+			if arrow.position.y == new_game.position.y:
+				print("Custom Night Selected")
 		"Quit Game": 
 			if arrow.position.y == new_game.position.y:
 				print("Quit Game Seleceted!")

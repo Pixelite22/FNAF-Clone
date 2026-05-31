@@ -8,6 +8,7 @@ extends Node2D
 
 func _ready() -> void:
 	power_consumption_setting()
+	Global.power = 999
 
 func _process(delta: float) -> void:
 	battery.frame = Global.usage - 1

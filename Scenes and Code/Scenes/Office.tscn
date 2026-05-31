@@ -231,6 +231,7 @@
 [ext_resource type="Texture2D" uid="uid://bxs66v3axtmia" path="res://Asssets/Textures/Static/20.png" id="116_706w8"]
 [ext_resource type="Shader" uid="uid://cylnunao24ngi" path="res://Asssets/Shaders/Remove Black.gdshader" id="117_pc156"]
 [ext_resource type="AudioStream" uid="uid://c8tcus84tmdnu" path="res://Asssets/Audio/XSCREAM.wav" id="117_pjimp"]
+[ext_resource type="PackedScene" uid="uid://b0qnuyojcmk7o" path="res://Scenes and Code/Scenes/static_screen_transition.tscn" id="118_icqw1"]
 [ext_resource type="Texture2D" uid="uid://dgvbt8n33y761" path="res://Asssets/Textures/Other/7.png" id="118_y8j1p"]
 [ext_resource type="Texture2D" uid="uid://mikoemteruuf" path="res://Asssets/Textures/Other/Boreder.jpg" id="123_706w8"]
 [ext_resource type="AudioStream" uid="uid://lpepf8xsbt78" path="res://Asssets/Audio/error.wav" id="124_6t4gm"]
@@ -1878,6 +1879,9 @@ frame_progress = 0.3849657
 stream = ExtResource("117_pjimp")
 
 [node name="Kill Timer" type="Timer" parent="OfficeBG" unique_id=59972847]
+
+[node name="Static Screen Transition" parent="." unique_id=222756339 instance=ExtResource("118_icqw1")]
+visible = false
 
 [node name="Fred\'s Nose" type="Button" parent="." unique_id=2105578354]
 offset_left = 665.0

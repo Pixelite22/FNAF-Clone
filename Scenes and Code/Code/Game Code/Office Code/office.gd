@@ -9,6 +9,9 @@ extends Node2D
 @onready var jumpscare_sound: AudioStreamPlayer2D = $"OfficeBG/Jumpscare Sound"
 @onready var kill_timer: Timer = $"OfficeBG/Kill Timer"
 
+#Static Transition Node
+@onready var static_screen_transition: AnimatedSprite2D = $"Static Screen Transition"
+
 
 #Button Nodes for doors and lights
 @onready var left_buttons: AnimatedSprite2D = $"Left Buttons"
@@ -41,6 +44,10 @@ extends Node2D
 
 #Node for handling Animatronic AI
 @onready var animatronic_ai: Node2D = $"Animatronic AI"
+
+#UI node to hide power and time stuff
+@onready var ui: CanvasLayer = $UI
+
 
 #More Generic variables
 var in_office : String
@@ -266,7 +273,7 @@ func _on_animatronic_ai_in_office(who: Variant) -> void:
 
 func fred_handler():
 	#There is a 1 in 4 chance that a jumpscare will actually happen
-	if randi_range(1, 4) == 1:
+	if randi_range(1, 4) == 1 and not Global.jumpscared:
 		jumpscare_handler("Freddy")
 	#and if they don't jumpscare, wait a second, and recursively call back in
 	else:
@@ -308,6 +315,16 @@ func jumpscare_handler(whomstve):
 	print("Jumpscared by ", whomstve)
 	officeBG.play()
 	jumpscare_sound.play()
+	
+	await get_tree().create_timer(2).timeout
+	
+	jumpscare_sound.stop()
+	
+	ui.hide()
+	
+	static_screen_transition.position = camera_2d.position
+	static_screen_transition.show()
+	static_screen_transition.play_static()
 
 #This function handles hill timer timeouts,
 #simply calling the jumpscare handler function with the proper animatronic
@@ -326,9 +343,9 @@ func _on_foxy_repel() -> void:
 #This function handles the determination of whether or not foxy jumpscares or is repeled
 #Simply by just... checking if the door is closed at the faithful time
 func jump_or_repel_fox() -> void:
-	if Global.door_closed["Left"] == false:
+	if Global.door_closed["Left"] == false and not Global.jumpscared:
 		jumpscare_handler("Foxy")
-	else:
+	elif not Global.jumpscared:
 		_on_foxy_repel()
 
 #This function, despite the generic name, is mostly to handle the stinger

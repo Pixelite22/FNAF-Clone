@@ -9,7 +9,8 @@ func _ready() -> void:
 	#connect the animation finished node to the fade out function from the blip flash node
 	blip_flash.connect("animation_finished", fade_out)
 	blip_audio.play() #and play the audio on the blip audio node
-	
+	text.text = "12:00 AM\nFirst Night"
+	night_text()
 
 func fade_out():
 	#wait 2 seconds
@@ -23,3 +24,18 @@ func fade_out():
 	#load the office scene and change to it
 	var office = load("res://Scenes and Code/Scenes/Office.tscn")
 	get_tree().change_scene_to_packed(office)
+
+func night_text():
+	match Global.night:
+		1:
+			pass
+		2:
+			text.text = text.text.replace("First", "Second")
+		3:
+			text.text = text.text.replace("First", "Third")
+		4:
+			text.text = text.text.replace("First", "Fourth")
+		5:
+			text.text = text.text.replace("First", "Fifth")
+		6:
+			text.text = text.text.replace("First", "Sixth")

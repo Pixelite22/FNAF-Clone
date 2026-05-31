@@ -32,10 +32,10 @@ var fox_on_the_run : bool = false
 var fox_run_checked : bool = false
 
 @export_group("Animatronic AI Level")
-@export var bonnie_level : int = 9
-@export var chica_level : int = 8
-@export var freddy_level : int = 1
-@export var foxy_level : int = 7
+@export var bonnie_level : int = 20
+@export var chica_level : int = 20
+@export var freddy_level : int = 20
+@export var foxy_level : int = 20
 
 @export_group("User Mechanics")
 @export var usage : int = 1
@@ -43,10 +43,11 @@ var fox_run_checked : bool = false
 @export var hour : int = 12
 
 @export_group("Other")
-@export var night : int = 2
+@export var night : int = 1
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS #Make sure this script is always run so pauses to the game don't brake it
+	load_game()
 
 func _process(_delta: float) -> void:
 	#if you are in a jumpscare, remove the ability to pan around the office
@@ -82,3 +83,16 @@ func _input(event: InputEvent) -> void:
 					DisplayServer.window_set_position(Vector2i(int((DisplayServer.screen_get_size().x/2.0)-(DisplayServer.window_get_size().x/2.0)),int((DisplayServer.screen_get_size().y/2.0)-(DisplayServer.window_get_size().y/2.0)))) #and set the screen position to the middle of the screen
 				else: #If it isn't fullscreen though
 					DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN) #make it full screen
+
+const SAVE_FILE_PATH := "user://save_file.cfg"
+var save_file := ConfigFile.new()
+
+func save_game():
+	save_file.set_value("Night", "night", night)
+	
+	save_file.save(SAVE_FILE_PATH)
+
+func load_game():
+	save_file.load(SAVE_FILE_PATH)
+	
+	night = save_file.get_value("Night", "night", night)

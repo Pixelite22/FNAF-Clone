@@ -392,6 +392,7 @@ flat = true
 script = ExtResource("34_wlgw5")
 
 [node name="Night Label" type="Label" parent="GUI/Continue" unique_id=1908729236]
+visible = false
 texture_filter = 1
 layout_mode = 0
 offset_left = 8.0
