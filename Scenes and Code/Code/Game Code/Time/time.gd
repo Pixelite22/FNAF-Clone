@@ -50,8 +50,13 @@ func win_and_sound_handler():
 	
 	await chime_sound.finished
 	
-	if Global.night < 5:
+	if Global.night < 7:
 		Global.night += 1
+	
+	shift_timer.stop()
+	Global.hour = 12
+	
+	Global.save_game()
 	get_tree().change_scene_to_file("res://Scenes and Code/Scenes/title.tscn")
 
 

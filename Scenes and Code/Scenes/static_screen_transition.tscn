@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://b0qnuyojcmk7o"]
+
+[ext_resource type="Texture2D" uid="uid://cdfa0kjk776gm" path="res://Asssets/Textures/Static/12.png" id="1_utdi7"]
+[ext_resource type="Texture2D" uid="uid://ccn11pk4v2wbi" path="res://Asssets/Textures/Static/13.png" id="2_5v0uu"]
+[ext_resource type="Texture2D" uid="uid://dqhlewlmx87l5" path="res://Asssets/Textures/Static/14.png" id="3_cnpsj"]
+[ext_resource type="Texture2D" uid="uid://xm54h4i2g13p" path="res://Asssets/Textures/Static/15.png" id="4_lqd82"]
+[ext_resource type="Texture2D" uid="uid://ye6xoeyvjxit" path="res://Asssets/Textures/Static/16.png" id="5_h0js6"]
+[ext_resource type="Texture2D" uid="uid://dttc7jih4mafi" path="res://Asssets/Textures/Static/17.png" id="6_vn4j8"]
+[ext_resource type="Texture2D" uid="uid://cqibac0r24uh8" path="res://Asssets/Textures/Static/18.png" id="7_6yi1a"]
+[ext_resource type="Texture2D" uid="uid://bxs66v3axtmia" path="res://Asssets/Textures/Static/20.png" id="8_kg408"]
+[ext_resource type="Script" uid="uid://day2fmvb7eerp" path="res://Scenes and Code/Code/Game Over Related Code/static_screen_transition.gd" id="9_cnpsj"]
+[ext_resource type="Shader" uid="uid://cylnunao24ngi" path="res://Asssets/Shaders/Remove Black.gdshader" id="9_w47rx"]
+[ext_resource type="Texture2D" uid="uid://dm8pnnkkx658i" path="res://Asssets/Textures/Other/Misc/23.png" id="10_710w5"]
+[ext_resource type="Texture2D" uid="uid://c6mpe6qdt8twu" path="res://Asssets/Textures/Static/4.png" id="11_u073q"]
+[ext_resource type="Texture2D" uid="uid://i6ljdv0f75ns" path="res://Asssets/Textures/Static/6.png" id="12_pok0b"]
+[ext_resource type="Texture2D" uid="uid://brps178w1spc1" path="res://Asssets/Textures/Static/8.png" id="13_otj0g"]
+[ext_resource type="Texture2D" uid="uid://0p2n1xm1b1ii" path="res://Asssets/Textures/Static/9.png" id="14_mnrqm"]
+[ext_resource type="Texture2D" uid="uid://b4tjb6yvbfwru" path="res://Asssets/Textures/Static/10.png" id="15_m2ivj"]
+[ext_resource type="AudioStream" uid="uid://w4e8wvthnc8p" path="res://Asssets/Audio/static.wav" id="16_5v0uu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uonye"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_utdi7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5v0uu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cnpsj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lqd82")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_h0js6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vn4j8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6yi1a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kg408")
+}],
+"loop": true,
+"name": &"Static",
+"speed": 45.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ybvll"]
+shader = ExtResource("9_w47rx")
+shader_parameter/threshold = 0.1
+shader_parameter/alpha = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hhx86"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_710w5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_u073q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_pok0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_otj0g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_mnrqm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_m2ivj")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Static Screen Transition" type="AnimatedSprite2D" unique_id=222756339]
+sprite_frames = SubResource("SpriteFrames_uonye")
+animation = &"Static"
+frame_progress = 0.5264914
+centered = false
+script = ExtResource("9_cnpsj")
+
+[node name="Blip" type="AnimatedSprite2D" parent="." unique_id=1057172721]
+material = SubResource("ShaderMaterial_ybvll")
+sprite_frames = SubResource("SpriteFrames_hhx86")
+frame = 5
+frame_progress = 1.0
+centered = false
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=826492304]
+stream = ExtResource("16_5v0uu")
