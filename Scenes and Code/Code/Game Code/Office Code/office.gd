@@ -10,8 +10,9 @@ extends Node2D
 @onready var kill_timer: Timer = $"OfficeBG/Kill Timer"
 
 #Static Transition Node
-@onready var static_screen_transition: AnimatedSprite2D = $"Static Screen Transition"
-
+@onready var game_over: Node2D = $"Game Over"
+@onready var static_screen_transition: AnimatedSprite2D = $"Game Over/Static Screen Transition"
+@onready var game_over_screen: Sprite2D = $"Game Over/Game Over Screen"
 
 #Button Nodes for doors and lights
 @onready var left_buttons: AnimatedSprite2D = $"Left Buttons"
@@ -56,6 +57,14 @@ var stinger_played_r : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	night_difficulty()
+	
+	print("It is night ", Global.night)
+	print("Freddy level: ", Global.freddy_level)
+	print("Bonnie level: ", Global.bonnie_level)
+	print("Chica level: ", Global.chica_level)
+	print("Foxy level: ", Global.foxy_level)
+	
 	#connect the door change and lights on signals from the left and right switch buttons
 	left_buttons.connect("door_change", office_door_sprite_call)
 	right_buttons.connect("door_change", office_door_sprite_call)
@@ -63,6 +72,44 @@ func _ready() -> void:
 	right_buttons.connect("lights_on", light_sound_handler)
 	left_side.connect("frame_changed", on_frame_changed.bind(left_side))
 	right_side.connect("frame_changed", on_frame_changed.bind(right_side))
+
+func night_difficulty():
+	match Global.night:
+		1:
+			Global.freddy_level = 0
+			Global.bonnie_level = 0
+			Global.chica_level = 0
+			Global.foxy_level = 0
+		2:
+			Global.freddy_level = 0
+			Global.bonnie_level = 3
+			Global.chica_level = 1
+			Global.foxy_level = 1
+		3:
+			Global.freddy_level = 1
+			Global.bonnie_level = 0
+			Global.chica_level = 5
+			Global.foxy_level = 2
+		4:
+			Global.freddy_level = randi_range(1, 2)
+			Global.bonnie_level = 2
+			Global.chica_level = 4
+			Global.foxy_level = 6
+		5:
+			Global.freddy_level = 3
+			Global.bonnie_level = 5
+			Global.chica_level = 7
+			Global.foxy_level = 5
+		6:
+			Global.freddy_level = 4
+			Global.bonnie_level = 10
+			Global.chica_level = 12
+			Global.foxy_level = 6
+#		7: #Custom Night, still need to code this one
+#			Global.freddy_level = 
+#			Global.bonnie_level = 
+#			Global.chica_level = 
+#			Global.foxy_level = 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -295,6 +342,8 @@ func jumpscare_handler(whomstve):
 	right_door.hide()
 	left_door.hide()
 	gui.hide()
+	left_buttons.hide()
+	right_buttons.hide()
 	camera_system.hide()
 	camera_effects.hide()
 	#and remove the ability to press any of the buttons at all
@@ -323,8 +372,13 @@ func jumpscare_handler(whomstve):
 	ui.hide()
 	
 	static_screen_transition.position = camera_2d.position
-	static_screen_transition.show()
+	game_over_screen.position = camera_2d.position
+	game_over.show()
 	static_screen_transition.play_static()
+	
+	await get_tree().create_timer(5.0).timeout
+	
+	game_over.screen_tween()
 
 #This function handles hill timer timeouts,
 #simply calling the jumpscare handler function with the proper animatronic

@@ -34,6 +34,21 @@ func _on_shift_timer_timeout() -> void:
 	elif Global.hour >= 1 and Global.hour < 5:
 		shift_timer.start(after_first_hour)
 		Global.hour += 1
+		if Global.hour == 2:
+			if Global.bonnie_level < 20:
+				Global.bonnie_level += 1
+		elif Global.hour == 3 or Global.hour == 4:
+			if Global.bonnie_level < 20:
+				Global.bonnie_level += 1
+			if Global.chica_level < 20:
+				Global.chica_level += 1
+			if Global.foxy_level < 20:
+				Global.foxy_level += 1
+		print("Difficulty Up!")
+		print("Freddy level: ", Global.freddy_level)
+		print("Bonnie level: ", Global.bonnie_level)
+		print("Chica level: ", Global.chica_level)
+		print("Foxy level: ", Global.foxy_level)
 	elif Global.hour == 5:
 		win_and_sound_handler()
 		six_am_screen.show()
