@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dq240fv0wa3vi"]
+
+[ext_resource type="FontFile" uid="uid://t5poni6udcrx" path="res://Asssets/Fonts/LcdSolid-VPzB.ttf" id="1_frnxp"]
+[ext_resource type="Script" uid="uid://bjh2t4pf02xkv" path="res://Scenes and Code/Code/Custom Night Screen Code/custom_night_screen.gd" id="1_i0uaj"]
+[ext_resource type="PackedScene" uid="uid://ckh2kbs7ln1mg" path="res://Scenes and Code/Scenes/animatronic_levels.tscn" id="1_x754e"]
+
+[node name="Custom Night Screen" type="Node2D" unique_id=313579679]
+script = ExtResource("1_i0uaj")
+
+[node name="BG" type="Control" parent="." unique_id=1093335087]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1282.0
+offset_bottom = 721.0
+
+[node name="ColorRect" type="ColorRect" parent="BG" unique_id=224305011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="." unique_id=191126857]
+offset_left = 280.0
+offset_top = 56.0
+offset_right = 942.0
+offset_bottom = 147.0
+theme_override_fonts/font = ExtResource("1_frnxp")
+theme_override_font_sizes/font_size = 90
+text = "Custom Night"
+
+[node name="Animatronic Setting" type="Node2D" parent="." unique_id=1912552195]
+
+[node name="Freddy Level" parent="Animatronic Setting" unique_id=1098152814 instance=ExtResource("1_x754e")]
+offset_left = 64.0
+offset_top = 192.0
+offset_right = 309.0
+offset_bottom = 538.0
+
+[node name="Bonnie Level" parent="Animatronic Setting" unique_id=842592405 instance=ExtResource("1_x754e")]
+offset_left = 368.0
+offset_top = 192.0
+offset_right = 613.0
+offset_bottom = 538.0
+
+[node name="Chica Level" parent="Animatronic Setting" unique_id=1757103533 instance=ExtResource("1_x754e")]
+offset_left = 672.0
+offset_top = 192.0
+offset_right = 917.0
+offset_bottom = 538.0
+
+[node name="Foxy Level" parent="Animatronic Setting" unique_id=114817094 instance=ExtResource("1_x754e")]
+offset_left = 976.0
+offset_top = 192.0
+offset_right = 1221.0
+offset_bottom = 538.0
+
+[node name="Difficulty Explainer" type="Label" parent="." unique_id=1168408370]
+offset_left = 48.0
+offset_top = 624.0
+offset_right = 874.0
+offset_bottom = 655.0
+theme_override_fonts/font = ExtResource("1_frnxp")
+theme_override_font_sizes/font_size = 30
+text = "(0-2)easy (3-6)medium (7-12)hard (12+)extreme"
+
+[node name="Ready Button" type="Button" parent="." unique_id=499448840]
+offset_left = 992.0
+offset_top = 592.0
+offset_right = 1214.0
+offset_bottom = 670.0
+theme_override_fonts/font = ExtResource("1_frnxp")
+theme_override_font_sizes/font_size = 70
+text = "Ready"
+
+[connection signal="pressed" from="Ready Button" to="." method="_on_ready_button_pressed"]

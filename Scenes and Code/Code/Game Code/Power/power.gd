@@ -1,5 +1,7 @@
 extends Node2D
 
+signal power_ran_out
+
 @onready var power_left: Sprite2D = $PowerLeft
 @onready var power_display: RichTextLabel = $"Power Display"
 @onready var usage: Sprite2D = $Usage
@@ -30,3 +32,15 @@ func _on_timer_timeout() -> void:
 
 func power_display_handler():
 	power_display.text = str(int(round(Global.power / 10))) + "%"
+
+func power_out():
+	#Set up room
+	power_ran_out.emit()
+	#power down soundfx here
+	
+	#Dark Waiting
+	
+	
+	#Jingle
+	
+	#Jumpscare

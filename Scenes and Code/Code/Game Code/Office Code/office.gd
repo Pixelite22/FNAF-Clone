@@ -48,7 +48,7 @@ extends Node2D
 
 #UI node to hide power and time stuff
 @onready var ui: CanvasLayer = $UI
-
+@onready var power: Node2D = $UI/Power
 
 #More Generic variables
 var in_office : String
@@ -286,7 +286,7 @@ func camera_handler(putting_up):
 		camera_panel.hide()
 		
 		#Then if there is a possibility of being jumpscared and the player hasn't been already
-		if jumpscare_possibility != "" and not Global.jumpscared:
+		if jumpscare_possibility != "" and not Global.jumpscared and not Global.won:
 			#jumpscare time biatches
 			jumpscare_handler(jumpscare_possibility)
 
@@ -320,7 +320,7 @@ func _on_animatronic_ai_in_office(who: Variant) -> void:
 
 func fred_handler():
 	#There is a 1 in 4 chance that a jumpscare will actually happen
-	if randi_range(1, 4) == 1 and not Global.jumpscared:
+	if randi_range(1, 4) == 1 and not Global.jumpscared and not Global.won:
 		jumpscare_handler("Freddy")
 	#and if they don't jumpscare, wait a second, and recursively call back in
 	else:
@@ -335,20 +335,7 @@ func jumpscare_handler(whomstve):
 	if Global.camera_menu_active:
 		camera_handler(false)
 	#then hide practically all things in the office
-	fan.hide()
-	left_side.hide()
-	right_side.hide()
-	light_sound.stop()
-	right_door.hide()
-	left_door.hide()
-	gui.hide()
-	left_buttons.hide()
-	right_buttons.hide()
-	camera_system.hide()
-	camera_effects.hide()
-	#and remove the ability to press any of the buttons at all
-	left_buttons.door_no_more()
-	right_buttons.door_no_more()
+	office_loss_state()
 	
 	#The following bits are just to frame the jumpscares correctly
 	#If foxy was the scarer
@@ -383,7 +370,7 @@ func jumpscare_handler(whomstve):
 #This function handles hill timer timeouts,
 #simply calling the jumpscare handler function with the proper animatronic
 func _on_kill_timer_timeout() -> void:
-	if not Global.jumpscared:
+	if not Global.jumpscared and not Global.won:
 		jumpscare_handler(in_office)
 
 #This handles reseting foxy when he is repeled by the door
@@ -397,7 +384,7 @@ func _on_foxy_repel() -> void:
 #This function handles the determination of whether or not foxy jumpscares or is repeled
 #Simply by just... checking if the door is closed at the faithful time
 func jump_or_repel_fox() -> void:
-	if Global.door_closed["Left"] == false and not Global.jumpscared:
+	if Global.door_closed["Left"] == false and not Global.jumpscared and not Global.won:
 		jumpscare_handler("Foxy")
 	elif not Global.jumpscared:
 		_on_foxy_repel()
@@ -427,3 +414,24 @@ func on_frame_changed(side : AnimatedSprite2D) -> void:
 				stinger_played_r = true
 		elif side.frame == 1:
 			stinger_played_r = false
+
+func office_loss_state():
+	fan.hide()
+	left_side.hide()
+	right_side.hide()
+	light_sound.stop()
+	right_door.hide()
+	left_door.hide()
+	gui.hide()
+	left_buttons.hide()
+	right_buttons.hide()
+	camera_system.hide()
+	camera_effects.hide()
+	#and remove the ability to press any of the buttons at all
+	left_buttons.door_no_more()
+	right_buttons.door_no_more()
+	
+
+
+func _on_power_power_ran_out() -> void:
+	office_loss_state()

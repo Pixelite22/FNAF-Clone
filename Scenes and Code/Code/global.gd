@@ -14,6 +14,7 @@ var camera_menu_active : bool = false
 #And one for the pan speed of the office
 var office_pan = 0
 var jumpscared : bool = false
+var won : bool = false
 
 var possible_cam
 
@@ -43,11 +44,11 @@ var fox_run_checked : bool = false
 @export var hour : int = 12
 
 @export_group("Other")
-@export var night : int = 1
+@export var night : int = 7
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS #Make sure this script is always run so pauses to the game don't brake it
-	load_game()
+	#load_game()
 
 func _process(_delta: float) -> void:
 	#if you are in a jumpscare, remove the ability to pan around the office
