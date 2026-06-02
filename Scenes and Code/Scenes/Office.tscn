@@ -1857,6 +1857,7 @@ script = ExtResource("1_j7ir8")
 
 [node name="OfficeBG" type="AnimatedSprite2D" parent="." unique_id=988342965]
 sprite_frames = SubResource("SpriteFrames_648li")
+animation = &"Freddy Power Out Jumpscare"
 centered = false
 
 [node name="Left Side" type="AnimatedSprite2D" parent="OfficeBG" unique_id=1075112216]
@@ -2478,5 +2479,6 @@ text = "Foxy Location: N/A"
 [connection signal="in_office" from="Animatronic AI" to="." method="_on_animatronic_ai_in_office"]
 [connection signal="jump_or_repel_fox" from="Animatronic AI" to="." method="jump_or_repel_fox"]
 [connection signal="timeout" from="Animatronic AI/Foxy/Stall Timer" to="Animatronic AI" method="_on_stall_timer_timeout"]
+[connection signal="power_ran_out" from="UI/Power" to="." method="_on_power_power_ran_out"]
 [connection signal="timeout" from="UI/Power/Power Display/Timer" to="UI/Power" method="_on_timer_timeout"]
 [connection signal="timeout" from="UI/Time/Shift Timer" to="UI/Time" method="_on_shift_timer_timeout"]

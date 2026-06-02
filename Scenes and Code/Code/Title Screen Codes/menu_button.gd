@@ -58,6 +58,7 @@ func buttonPressed():
 		"Custom Night":
 			if arrow.position.y == new_game.position.y:
 				print("Custom Night Selected")
+				get_tree().change_scene_to_file("res://Scenes and Code/Scenes/custom_night_screen.tscn")
 		"Quit Game": 
 			if arrow.position.y == new_game.position.y:
 				print("Quit Game Seleceted!")

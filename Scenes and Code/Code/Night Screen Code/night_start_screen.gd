@@ -39,3 +39,5 @@ func night_text():
 			text.text = text.text.replace("First", "Fifth")
 		6:
 			text.text = text.text.replace("First", "Sixth")
+		7:
+			text.text = text.text.replace("First", "Seventh")

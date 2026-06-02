@@ -59,6 +59,7 @@ func _on_shift_timer_timeout() -> void:
 	hour_label.text = str(Global.hour) + " AM"
 
 func win_and_sound_handler():
+	Global.won = true
 	chime_sound.play()
 	await get_tree().create_timer(6.45).timeout
 	cheer_sound.play()
