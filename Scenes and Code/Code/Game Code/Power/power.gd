@@ -29,18 +29,12 @@ func _on_timer_timeout() -> void:
 	if Global.power > 0:
 		Global.power -= Global.usage
 		power_display_handler()
+	else:
+		timer.stop()
+		power_out()
 
 func power_display_handler():
 	power_display.text = str(int(round(Global.power / 10))) + "%"
 
 func power_out():
-	#Set up room
 	power_ran_out.emit()
-	#power down soundfx here
-	
-	#Dark Waiting
-	
-	
-	#Jingle
-	
-	#Jumpscare
