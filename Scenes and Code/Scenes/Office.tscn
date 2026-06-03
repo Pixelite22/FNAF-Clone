@@ -554,6 +554,9 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("58_0s6kd")
+}, {
+"duration": 1.0,
 "texture": ExtResource("85_reh4b")
 }, {
 "duration": 1.0,
@@ -1857,7 +1860,6 @@ script = ExtResource("1_j7ir8")
 
 [node name="OfficeBG" type="AnimatedSprite2D" parent="." unique_id=988342965]
 sprite_frames = SubResource("SpriteFrames_648li")
-animation = &"Freddy Power Out Jumpscare"
 centered = false
 
 [node name="Left Side" type="AnimatedSprite2D" parent="OfficeBG" unique_id=1075112216]
@@ -2317,8 +2319,6 @@ frame = 4
 
 [node name="Time" type="Node2D" parent="UI" unique_id=617892766]
 script = ExtResource("273_gfy6c")
-first_hour = 5
-after_first_hour = 4
 
 [node name="Shift Timer" type="Timer" parent="UI/Time" unique_id=815728092]
 one_shot = true

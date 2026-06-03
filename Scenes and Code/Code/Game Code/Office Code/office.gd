@@ -356,6 +356,9 @@ func jumpscare_handler(whomstve):
 	
 	jumpscare_sound.stop()
 	
+	game_over_handler()
+
+func game_over_handler():
 	ui.hide()
 	
 	static_screen_transition.position = camera_2d.position
@@ -432,6 +435,60 @@ func office_loss_state():
 	right_buttons.door_no_more()
 	
 
+var done_singing = false
 
 func _on_power_power_ran_out() -> void:
+	var stage_done : bool = false
+	
+	#if the camera menu is active, force it down
+	if Global.camera_menu_active:
+		camera_handler(false)
+	
+	#Set Up Room
 	office_loss_state()
+	officeBG.frame = 1
+	#power down soundfx here
+	
+	#Dark Waiting
+	await fred_stages(1)
+	
+	#Freddy Appears
+	fred_flickers()
+	#play Jingle here
+	await fred_stages(2)
+	
+	#Jumpscare
+	left_side.hide()
+	officeBG.animation = "Freddy Power Out Jumpscare"
+	await fred_stages(3)
+	
+	camera_2d.position.x = 0
+	officeBG.play()
+	await officeBG.animation_finished
+	
+	game_over_handler()
+
+func fred_stages(curr_stage):
+	var fred_chances := 0
+	var fred_done := false
+	
+	while fred_chances < 20 and not fred_done:
+		await get_tree().create_timer(1.0).timeout
+		fred_chances += 1
+		if randi_range(1, 4) == 1 or fred_chances == 20:
+			fred_done = true
+			if curr_stage == 2:
+				done_singing = true
+	
+	return
+
+func fred_flickers():
+	var flicker_chance = randi_range(1, 100)
+	left_side.show()
+	
+	while not done_singing:
+		await get_tree().create_timer(0.1).timeout
+		if flicker_chance != 1:
+			left_side.frame = 3
+		else:
+			left_side.frame = 0
