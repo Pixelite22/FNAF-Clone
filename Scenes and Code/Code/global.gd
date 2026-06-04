@@ -44,7 +44,9 @@ var fox_run_checked : bool = false
 @export var hour : int = 12
 
 @export_group("Other")
-@export var night : int = 7
+@export var night : int = 1
+@export var night_6_unlocked : bool = false
+@export var night_7_unlocked : bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS #Make sure this script is always run so pauses to the game don't brake it
@@ -90,6 +92,8 @@ var save_file := ConfigFile.new()
 
 func save_game():
 	save_file.set_value("Night", "night", night)
+	save_file.set_value("Night", "night_6_unlocked", night_6_unlocked)
+	save_file.set_value("Night", "night_7_unlocked", night_7_unlocked)
 	
 	save_file.save(SAVE_FILE_PATH)
 
@@ -97,3 +101,5 @@ func load_game():
 	save_file.load(SAVE_FILE_PATH)
 	
 	night = save_file.get_value("Night", "night", night)
+	night_6_unlocked = save_file.get_value("Night", "night_6_unlocked", night_6_unlocked)
+	night_7_unlocked = save_file.get_value("Night", "night_7_unlocked", night_7_unlocked)

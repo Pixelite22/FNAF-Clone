@@ -1,5 +1,7 @@
 extends Node2D
 
+signal game_done
+
 #Office Background Nodes
 @onready var officeBG: AnimatedSprite2D = $OfficeBG
 @onready var left_side: AnimatedSprite2D = $"OfficeBG/Left Side"
@@ -74,6 +76,7 @@ func _ready() -> void:
 	right_side.connect("frame_changed", on_frame_changed.bind(right_side))
 
 func night_difficulty():
+	
 	match Global.night:
 		1:
 			Global.freddy_level = 0
@@ -329,6 +332,7 @@ func fred_handler():
 
 #This function handles the jumpscare for all the animatronics
 func jumpscare_handler(whomstve):
+	game_done.emit()
 	#set the jumpscared flag to true
 	Global.jumpscared = true
 	#and if the camera menu is active, force it down

@@ -7,7 +7,7 @@ extends Container
 @onready var number: Label = $"Level Setting/Number"
 @onready var ready_button: Button = $"../../Ready Button"
 
-var level = 0
+@export var level = 0
 
 #image path
 var animatronics = {
@@ -41,12 +41,18 @@ func _process(delta: float) -> void:
 func _on_left_button_pressed() -> void:
 	if level > 0:
 		level -= 1
-#		if level <= 9:
-#			level_setting.separation = 76
+		seperation_setter()
 
 
 func _on_right_button_pressed() -> void:
 	if level < 20:
 		level += 1
-#		if level >= 10:
-#			level_setting.separation = 64
+		seperation_setter()
+
+func seperation_setter():
+	if level >= 10:
+#		level_setting.separation = 64
+		level_setting.add_theme_constant_override("separation", 64)
+	else:
+#		level_setting.separation = 76
+				level_setting.add_theme_constant_override("separation", 76)

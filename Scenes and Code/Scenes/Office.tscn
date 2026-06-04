@@ -2464,6 +2464,7 @@ offset_right = 145.0
 offset_bottom = 80.0
 text = "Foxy Location: N/A"
 
+[connection signal="game_done" from="." to="Animatronic AI" method="game_done"]
 [connection signal="timeout" from="OfficeBG/Kill Timer" to="." method="_on_kill_timer_timeout"]
 [connection signal="pressed" from="Fred\'s Nose" to="Fred\'s Nose" method="_on_pressed"]
 [connection signal="mouse_entered" from="GUI/Cam Arrow/Cam Collision" to="." method="_on_cam_collision_mouse_entered"]
@@ -2480,5 +2481,7 @@ text = "Foxy Location: N/A"
 [connection signal="jump_or_repel_fox" from="Animatronic AI" to="." method="jump_or_repel_fox"]
 [connection signal="timeout" from="Animatronic AI/Foxy/Stall Timer" to="Animatronic AI" method="_on_stall_timer_timeout"]
 [connection signal="power_ran_out" from="UI/Power" to="." method="_on_power_power_ran_out"]
+[connection signal="power_ran_out" from="UI/Power" to="Animatronic AI" method="game_done"]
 [connection signal="timeout" from="UI/Power/Power Display/Timer" to="UI/Power" method="_on_timer_timeout"]
+[connection signal="game_done" from="UI/Time" to="Animatronic AI" method="game_done"]
 [connection signal="timeout" from="UI/Time/Shift Timer" to="UI/Time" method="_on_shift_timer_timeout"]

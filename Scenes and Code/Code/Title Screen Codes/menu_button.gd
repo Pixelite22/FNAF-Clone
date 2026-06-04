@@ -47,7 +47,11 @@ func buttonPressed():
 		"Continue": #if this is the continue button
 			if arrow.position.y == new_game.position.y: #and the arrow is pointing to it
 				print("Continue Selected!") #print placeholder message
-				start_game()
+				if Global.night <= 5:
+					start_game()
+				else:
+					Global.night = 5
+					start_game()
 			else:
 				pass
 		"6th Night":

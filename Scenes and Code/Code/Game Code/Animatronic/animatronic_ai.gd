@@ -237,3 +237,11 @@ func foxy_stall():
 func _on_camera_view_stop_foxy_kill_timer() -> void:
 	print("Foxy Kill Timer stopped")
 	foxy_kill_timer.stop()
+
+func game_done():
+	ftimer.stop()
+	btimer.stop()
+	ctimer.stop()
+	foxtimer.stop()
+	Global.foxpos = "Pirate Cove"
+	Global.foxy_stage = 1

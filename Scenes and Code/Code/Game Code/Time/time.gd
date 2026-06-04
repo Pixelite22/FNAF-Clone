@@ -1,5 +1,7 @@
 extends Node2D
 
+signal game_done
+
 @export_group("Hour Times")
 @export var first_hour : int = 90
 @export var after_first_hour : int = 89
@@ -59,6 +61,8 @@ func _on_shift_timer_timeout() -> void:
 	hour_label.text = str(Global.hour) + " AM"
 
 func win_and_sound_handler():
+	game_done.emit()
+	
 	Global.won = true
 	chime_sound.play()
 	await get_tree().create_timer(6.45).timeout
@@ -67,6 +71,10 @@ func win_and_sound_handler():
 	await chime_sound.finished
 	
 	if Global.night < 7:
+		if Global.night == 5:
+			Global.night_6_unlocked = true
+		if Global.night == 6:
+			Global.night_7_unlocked = true
 		Global.night += 1
 	
 	shift_timer.stop()

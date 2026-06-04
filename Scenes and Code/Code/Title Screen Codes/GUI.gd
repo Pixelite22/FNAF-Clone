@@ -20,10 +20,10 @@ func button_visibility():
 	if Global.night >= 2:
 		quit_pos = sixth_night.position
 		continuebutton.show()
-	if Global.night >= 6:
+	if Global.night_6_unlocked:
 		quit_pos = custom_night.position
 		sixth_night.show()
-	if Global.night >= 7:
+	if Global.night_7_unlocked:
 		custom_night.show()
 		quit_pos = quit_game.position
 	
